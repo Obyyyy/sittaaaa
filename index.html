@@ -1,0 +1,1496 @@
+<!doctype html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>A Little Secret for You</title>
+        <style>
+            :root {
+                --p0: #ffe4e9;
+                --p1: #ffc2d1;
+                --p2: #ffb3c6;
+                --deep: #fb6f92;
+                --mag: #e75480;
+                --cream: #fff8f0;
+                --tx: #59434b;
+                --font: "Nunito", "Quicksand", ui-rounded, "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+            }
+            * {
+                box-sizing: border-box;
+                margin: 0;
+            }
+            html,
+            body {
+                min-height: 100%;
+            }
+            body {
+                font-family: var(--font);
+                color: var(--tx);
+                font-size: 18px;
+                line-height: 1.55;
+                overflow-x: hidden;
+            }
+            .bg {
+                position: fixed;
+                inset: 0;
+                opacity: 0;
+                transition: opacity 1.2s;
+                z-index: -3;
+            }
+            .bg1 {
+                background: linear-gradient(160deg, var(--p0), var(--p1));
+            }
+            .bg2 {
+                background: linear-gradient(160deg, var(--cream), var(--p0) 60%, var(--p1));
+            }
+            .bg3 {
+                background: linear-gradient(160deg, var(--p1), var(--p2) 55%, #ff9fb8);
+            }
+            .bg4 {
+                background: radial-gradient(circle at 50% 30%, #fff, var(--p0) 40%, var(--p2));
+            }
+            body[data-bg="1"] .bg1,
+            body[data-bg="2"] .bg2,
+            body[data-bg="3"] .bg3,
+            body[data-bg="4"] .bg4 {
+                opacity: 1;
+            }
+            #particles,
+            #eggs {
+                position: fixed;
+                inset: 0;
+                pointer-events: none;
+                z-index: -2;
+                overflow: hidden;
+            }
+            .pt {
+                position: absolute;
+                bottom: -40px;
+                animation: rise linear infinite;
+                opacity: 0.55;
+            }
+            @keyframes rise {
+                to {
+                    transform: translateY(-115vh) rotate(360deg);
+                }
+            }
+            .egg {
+                position: absolute;
+                pointer-events: auto;
+                cursor: pointer;
+                font-size: 24px;
+                background: none;
+                border: 0;
+                opacity: 0.7;
+                animation: bob 3s ease-in-out infinite;
+                color: var(--deep);
+            }
+            .egg:hover {
+                transform: scale(1.4);
+                opacity: 1;
+            }
+            @keyframes bob {
+                50% {
+                    transform: translateY(-8px);
+                }
+            }
+            #confetti {
+                position: fixed;
+                inset: 0;
+                pointer-events: none;
+                z-index: 50;
+            }
+            #top {
+                width: 100%;
+                max-width: 760px;
+                margin: 0 auto;
+                padding: 18px 16px 0;
+                display: flex;
+                align-items: center;
+                gap: 12px;
+            }
+            #prog {
+                flex: 1;
+                display: flex;
+                list-style: none;
+                padding: 0;
+                gap: 6px;
+            }
+            #prog li {
+                flex: 1;
+                text-align: center;
+                font-size: 0.78rem;
+                font-weight: 700;
+                color: var(--mag);
+                opacity: 0.55;
+                transition: 0.4s;
+            }
+            #prog li i {
+                display: block;
+                height: 7px;
+                border-radius: 9px;
+                background: #fff;
+                margin-bottom: 5px;
+                transition: 0.4s;
+            }
+            #prog li.done,
+            #prog li.cur {
+                opacity: 1;
+            }
+            #prog li.done i,
+            #prog li.cur i {
+                background: var(--deep);
+            }
+            #prog li.cur {
+                transform: scale(1.06);
+            }
+            #mute {
+                width: 44px;
+                height: 44px;
+                border-radius: 50%;
+                border: 0;
+                background: #fff;
+                font-size: 1.2rem;
+                cursor: pointer;
+                box-shadow: 0 4px 14px #fb6f9240;
+                transition: 0.2s;
+            }
+            #mute:hover {
+                transform: scale(1.1);
+            }
+            main {
+                max-width: 650px;
+                margin: 14px auto 40px;
+                padding: 0 14px;
+            }
+            .card {
+                background: #fff;
+                border-radius: 36px;
+                box-shadow: 0 18px 50px #e7548030;
+                padding: 20px 28px 30px;
+                text-align: center;
+                position: relative;
+            }
+            #catbox {
+                height: 210px;
+                display: flex;
+                justify-content: center;
+                align-items: flex-end;
+            }
+            #cat {
+                height: 100%;
+                width: auto;
+                overflow: visible;
+                animation: float 3.2s ease-in-out infinite;
+            }
+            @keyframes float {
+                50% {
+                    transform: translateY(-7px);
+                }
+            }
+            #cat.enter {
+                animation:
+                    enter 1s cubic-bezier(0.3, 1.6, 0.5, 1) both,
+                    float 3.2s 1s ease-in-out infinite;
+            }
+            @keyframes enter {
+                from {
+                    transform: translateY(260px);
+                }
+            }
+            #cat.jump {
+                animation: jump 0.7s ease-in-out infinite;
+            }
+            @keyframes jump {
+                40% {
+                    transform: translateY(-34px) rotate(-4deg);
+                }
+                70% {
+                    transform: translateY(-34px) rotate(4deg);
+                }
+            }
+            #cat.panic {
+                animation: shake 0.25s linear infinite;
+            }
+            @keyframes shake {
+                25% {
+                    transform: translateX(-4px);
+                }
+                75% {
+                    transform: translateX(4px);
+                }
+            }
+            #cat.panic .earL {
+                transform: translateY(-8px) rotate(-10deg);
+            }
+            #cat.panic .earR {
+                transform: translateY(-8px) rotate(10deg);
+            }
+            #cat .earL,
+            #cat .earR,
+            #aW {
+                transform-box: fill-box;
+            }
+            .earL,
+            .earR {
+                transition: 0.2s;
+                transform-origin: bottom center;
+            }
+            .x {
+                display: none;
+            }
+            #aW {
+                transform-origin: 20% 90%;
+                animation: wave 0.6s ease-in-out infinite alternate;
+            }
+            @keyframes wave {
+                from {
+                    transform: rotate(-18deg);
+                }
+                to {
+                    transform: rotate(14deg);
+                }
+            }
+            .bubble {
+                background: var(--p0);
+                border-radius: 22px;
+                padding: 14px 20px;
+                margin: 14px auto 16px;
+                position: relative;
+                font-weight: 600;
+                font-size: 1.12rem;
+                min-height: 3.4em;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+            .bubble:before {
+                content: "";
+                position: absolute;
+                top: -10px;
+                left: 50%;
+                margin-left: -10px;
+                border: 10px solid transparent;
+                border-top: 0;
+                border-bottom-color: var(--p0);
+            }
+            .bubble.pop {
+                animation: pop 0.35s;
+            }
+            @keyframes pop {
+                from {
+                    transform: scale(0.92);
+                    opacity: 0.4;
+                }
+            }
+            .ph {
+                display: none;
+            }
+            .ph.on {
+                display: block;
+                opacity: 0;
+                transform: translateY(14px);
+                transition:
+                    opacity 0.4s,
+                    transform 0.4s;
+            }
+            .ph.on.in {
+                opacity: 1;
+                transform: none;
+            }
+            .hide {
+                display: none !important;
+            }
+            h2 {
+                font-size: 1.5rem;
+                color: var(--mag);
+                margin-bottom: 8px;
+            }
+            .btn {
+                font: inherit;
+                font-weight: 800;
+                border: 0;
+                border-radius: 999px;
+                padding: 13px 28px;
+                margin: 8px 6px 0;
+                cursor: pointer;
+                background: var(--deep);
+                color: #fff;
+                box-shadow: 0 6px 16px #fb6f9255;
+                transition:
+                    transform 0.2s,
+                    box-shadow 0.2s;
+            }
+            .btn:hover {
+                transform: scale(1.07);
+                box-shadow: 0 10px 22px #fb6f9266;
+            }
+            .btn:active {
+                transform: scale(0.96);
+            }
+            .btn.sec {
+                background: var(--p0);
+                color: var(--mag);
+                box-shadow: none;
+            }
+            .btn.big {
+                font-size: 1.25rem;
+                padding: 16px 36px;
+                background: var(--mag);
+            }
+            .btn.ghost {
+                background: #f1ecee;
+                color: #7a6a70;
+                font-size: 0.9rem;
+                padding: 9px 18px;
+                box-shadow: none;
+            }
+            .btn:focus-visible,
+            .item:focus-visible,
+            .env:focus-visible,
+            .egg:focus-visible,
+            #mute:focus-visible {
+                outline: 3px solid var(--mag);
+                outline-offset: 3px;
+            }
+            .noWrap {
+                min-height: 58px;
+            }
+            .btn.run {
+                position: fixed;
+                z-index: 40;
+                margin: 0;
+                transition:
+                    left 0.25s ease-out,
+                    top 0.25s ease-out,
+                    transform 0.2s;
+            }
+            .btn:disabled {
+                opacity: 0.4;
+                cursor: default;
+                transform: none;
+            }
+            .choices {
+                display: flex;
+                gap: 10px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .ch {
+                font: inherit;
+                font-weight: 700;
+                background: var(--cream);
+                border: 3px solid var(--p1);
+                border-radius: 20px;
+                padding: 14px 16px;
+                cursor: pointer;
+                color: var(--tx);
+                flex: 1 1 170px;
+                transition: 0.2s;
+            }
+            .ch:hover {
+                transform: translateY(-4px) scale(1.04);
+                border-color: var(--deep);
+            }
+            .ch.sel {
+                background: var(--p1);
+                border-color: var(--mag);
+                animation: pop 0.4s;
+            }
+            .arena {
+                position: relative;
+                height: 250px;
+                margin-top: 6px;
+            }
+            .items {
+                display: flex;
+                justify-content: space-around;
+                padding-top: 6px;
+            }
+            .item {
+                width: 84px;
+                height: 84px;
+                touch-action: none;
+                cursor: grab;
+                position: relative;
+                background: none;
+                border: 0;
+                animation: bob 2.4s ease-in-out infinite;
+                transition: filter 0.2s;
+                z-index: 5;
+            }
+            .item:nth-child(2) {
+                animation-delay: 0.5s;
+            }
+            .item:nth-child(3) {
+                animation-delay: 1s;
+            }
+            .item:hover {
+                filter: drop-shadow(0 0 10px var(--deep));
+            }
+            .item.drag {
+                cursor: grabbing;
+                animation: none;
+                z-index: 20;
+            }
+            .item.shake {
+                animation: shake 0.3s 2;
+            }
+            .item svg {
+                width: 100%;
+                height: 100%;
+                pointer-events: none;
+                overflow: visible;
+            }
+            #bowl {
+                position: absolute;
+                left: 50%;
+                bottom: 0;
+                width: 170px;
+                margin-left: -85px;
+            }
+            #food {
+                display: none;
+            }
+            #bowl.full #food {
+                display: block;
+            }
+            .hint {
+                font-size: 0.9rem;
+                opacity: 0.75;
+            }
+            .env {
+                position: relative;
+                width: 270px;
+                height: 175px;
+                background: var(--p2);
+                border: 0;
+                border-radius: 14px;
+                margin: 48px auto 14px;
+                display: block;
+                cursor: pointer;
+                box-shadow: 0 14px 30px #e7548040;
+                transition: transform 0.2s;
+            }
+            .env:hover {
+                transform: rotate(-3deg) scale(1.04);
+            }
+            .env > span {
+                position: absolute;
+            }
+            .sheet {
+                left: 16px;
+                right: 16px;
+                top: 10px;
+                bottom: 10px;
+                background: #fff;
+                border-radius: 6px;
+                z-index: 1;
+                transition: transform 0.8s 0.35s;
+            }
+            .front {
+                inset: 0;
+                background: var(--p1);
+                clip-path: polygon(0 30%, 50% 62%, 100% 30%, 100% 100%, 0 100%);
+                border-radius: 14px;
+                z-index: 2;
+            }
+            .flapb {
+                left: 0;
+                right: 0;
+                top: 0;
+                height: 62%;
+                background: var(--deep);
+                clip-path: polygon(0 0, 100% 0, 50% 100%);
+                transform-origin: top;
+                transition: transform 0.5s;
+                z-index: 3;
+                border-radius: 14px 14px 0 0;
+            }
+            .seal {
+                left: 50%;
+                top: 38%;
+                margin: -20px 0 0 -20px;
+                font-size: 2.3rem;
+                z-index: 4;
+                transition: 0.5s;
+            }
+            .env.open .sheet {
+                transform: translateY(-80px);
+            }
+            .env.open .flapb {
+                transform: rotateX(180deg);
+                z-index: 0;
+            }
+            .env.open .seal {
+                transform: scale(2.2) rotate(40deg);
+                opacity: 0;
+            }
+            .env-t {
+                font-size: 1.5rem;
+                font-weight: 800;
+                color: var(--mag);
+            }
+            .paper {
+                background: var(--cream);
+                border: 2px dashed var(--p1);
+                border-radius: 18px;
+                padding: 22px 24px;
+                text-align: left;
+                animation: unfold 0.7s both;
+                transform-origin: top;
+            }
+            @keyframes unfold {
+                from {
+                    transform: scaleY(0.1);
+                    opacity: 0;
+                }
+            }
+            .paper.flip {
+                animation: flip 0.45s;
+            }
+            @keyframes flip {
+                from {
+                    transform: translateX(30px) rotate(1.5deg);
+                    opacity: 0.2;
+                }
+            }
+            .pn {
+                font-size: 0.85rem;
+                color: var(--mag);
+                font-weight: 800;
+            }
+            .paper h3 {
+                color: var(--mag);
+                margin: 2px 0 8px;
+            }
+            .ptx {
+                white-space: pre-line;
+                font-size: 1.12rem;
+                min-height: 11em;
+                cursor: pointer;
+            }
+            .ptx .g {
+                visibility: hidden;
+            }
+            .nav {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 6px;
+                flex-wrap: wrap;
+            }
+            #dots {
+                display: flex;
+                gap: 7px;
+            }
+            #dots i {
+                width: 11px;
+                height: 11px;
+                border-radius: 50%;
+                background: var(--p1);
+            }
+            #dots i.on {
+                background: var(--mag);
+            }
+            .big-q {
+                font-size: 2.1rem;
+                line-height: 1.2;
+                color: var(--mag);
+                font-weight: 800;
+                margin: 6px 0 14px;
+                animation: pop 0.6s;
+            }
+            .sign {
+                font-size: 0.95rem;
+                opacity: 0.75;
+            }
+            .res h2 {
+                font-size: 2rem;
+            }
+            .sp {
+                display: inline-block;
+                animation: bob 1.4s infinite;
+            }
+            #toast {
+                position: fixed;
+                left: 50%;
+                bottom: 26px;
+                transform: translate(-50%, 120px);
+                background: #fff;
+                color: var(--mag);
+                font-weight: 700;
+                padding: 14px 22px;
+                border-radius: 20px;
+                box-shadow: 0 10px 30px #e754805a;
+                transition: 0.5s;
+                z-index: 60;
+                max-width: 90vw;
+                text-align: center;
+            }
+            #toast.show {
+                transform: translate(-50%, 0);
+            }
+            @media (max-width: 560px) {
+                body {
+                    font-size: 16px;
+                }
+                .card {
+                    padding: 14px 14px 24px;
+                }
+                #prog li {
+                    font-size: 0.62rem;
+                }
+                .big-q {
+                    font-size: 1.6rem;
+                }
+                #catbox {
+                    height: 170px;
+                }
+            }
+            @media (prefers-reduced-motion: reduce) {
+                *,
+                *:before {
+                    animation: none !important;
+                    transition-duration: 0.01s !important;
+                }
+            }
+        </style>
+    </head>
+    <body data-bg="1">
+        <div class="bg bg1"></div>
+        <div class="bg bg2"></div>
+        <div class="bg bg3"></div>
+        <div class="bg bg4"></div>
+        <div id="particles"></div>
+        <div id="eggs"></div>
+        <canvas id="confetti"></canvas>
+
+        <header id="top">
+            <ol id="prog"></ol>
+            <button id="mute" aria-label="Suara aktif / mati">🔊</button>
+        </header>
+
+        <main>
+            <div class="card">
+                <div id="catbox">
+                    <!-- ===== KUCING CHIBI: satu desain, ekspresi diganti lewat grup .x ===== -->
+                    <svg id="cat" viewBox="0 0 220 245" role="img" aria-label="Kucing chibi">
+                        <g stroke="#E8CFC4" stroke-width="3" fill="#FFF8F0" stroke-linejoin="round">
+                            <path d="M148 205 Q205 205 198 150 Q195 135 184 140 Q190 175 150 182Z" />
+                            <ellipse cx="110" cy="188" rx="44" ry="40" />
+                            <ellipse cx="88" cy="226" rx="17" ry="9" />
+                            <ellipse cx="132" cy="226" rx="17" ry="9" />
+                        </g>
+                        <ellipse class="arm" cx="76" cy="190" rx="11" ry="17" fill="#FFF8F0" stroke="#E8CFC4" stroke-width="3" transform="rotate(15 76 190)" />
+                        <ellipse id="aR" class="x arm" cx="144" cy="190" rx="11" ry="17" fill="#FFF8F0" stroke="#E8CFC4" stroke-width="3" transform="rotate(-15 144 190)" />
+                        <g id="aW" class="x"><ellipse cx="158" cy="150" rx="11" ry="20" fill="#FFF8F0" stroke="#E8CFC4" stroke-width="3" transform="rotate(25 158 150)" /></g>
+                        <!-- Properti -->
+                        <g id="pL" class="x">
+                            <rect x="76" y="170" width="68" height="44" rx="6" fill="#FFB3C6" stroke="#FB6F92" stroke-width="2.5" />
+                            <path d="M76 172 L110 196 L144 172" fill="none" stroke="#FB6F92" stroke-width="2.5" />
+                            <text x="110" y="200" font-size="17" text-anchor="middle">💗</text>
+                        </g>
+                        <g id="pF" class="x">
+                            <path d="M92 176 L128 176 L112 222Z" fill="#FFE4E9" stroke="#FB6F92" stroke-width="2.5" />
+                            <circle cx="96" cy="170" r="10" fill="#FB6F92" />
+                            <circle cx="124" cy="170" r="10" fill="#E75480" />
+                            <circle cx="110" cy="160" r="11" fill="#fff" stroke="#FFB3C6" stroke-width="2" />
+                            <circle cx="110" cy="160" r="4" fill="#FFD166" />
+                            <circle cx="96" cy="170" r="3" fill="#FFD166" />
+                            <circle cx="124" cy="170" r="3" fill="#FFD166" />
+                        </g>
+                        <!-- Kepala -->
+                        <path class="earL" d="M50 78 L56 26 L94 58Z" fill="#FFF8F0" stroke="#E8CFC4" stroke-width="3" stroke-linejoin="round" />
+                        <path class="earR" d="M170 78 L164 26 L126 58Z" fill="#FFF8F0" stroke="#E8CFC4" stroke-width="3" stroke-linejoin="round" />
+                        <path d="M60 68 L62 42 L82 58Z M160 68 L158 42 L138 58Z" fill="#FFB3C6" />
+                        <ellipse cx="110" cy="112" rx="74" ry="62" fill="#FFF8F0" stroke="#E8CFC4" stroke-width="3" />
+                        <ellipse cx="64" cy="128" rx="14" ry="9" fill="#FFB3C6" opacity=".75" />
+                        <ellipse cx="156" cy="128" rx="14" ry="9" fill="#FFB3C6" opacity=".75" />
+                        <path d="M104 118 L116 118 L110 125Z" fill="#FB6F92" />
+                        <!-- Mata -->
+                        <g id="eN" class="x" fill="#59434B">
+                            <ellipse cx="80" cy="106" rx="9" ry="12" />
+                            <ellipse cx="140" cy="106" rx="9" ry="12" />
+                            <circle cx="83" cy="101" r="3.5" fill="#fff" />
+                            <circle cx="143" cy="101" r="3.5" fill="#fff" />
+                        </g>
+                        <g id="eW" class="x">
+                            <ellipse cx="80" cy="104" rx="13" ry="16" fill="#fff" stroke="#59434B" stroke-width="3" />
+                            <ellipse cx="140" cy="104" rx="13" ry="16" fill="#fff" stroke="#59434B" stroke-width="3" />
+                            <circle cx="80" cy="104" r="4" fill="#59434B" />
+                            <circle cx="140" cy="104" r="4" fill="#59434B" />
+                        </g>
+                        <g id="eH" class="x" fill="none" stroke="#59434B" stroke-width="5" stroke-linecap="round">
+                            <path d="M68 110 Q80 94 92 110" />
+                            <path d="M128 110 Q140 94 152 110" />
+                        </g>
+                        <g id="eU" class="x" fill="none" stroke="#59434B" stroke-width="5" stroke-linecap="round">
+                            <path d="M68 102 Q80 116 92 102" />
+                            <path d="M128 102 Q140 116 152 102" />
+                        </g>
+                        <g id="eS" class="x">
+                            <g fill="#59434B">
+                                <ellipse cx="80" cy="106" rx="12" ry="14" />
+                                <ellipse cx="140" cy="106" rx="12" ry="14" />
+                            </g>
+                            <g fill="#fff">
+                                <circle cx="84" cy="100" r="5" />
+                                <circle cx="144" cy="100" r="5" />
+                                <circle cx="76" cy="111" r="2.5" />
+                                <circle cx="136" cy="111" r="2.5" />
+                            </g>
+                        </g>
+                        <g id="eP" class="x">
+                            <g fill="#59434B">
+                                <ellipse cx="80" cy="106" rx="14" ry="16" />
+                                <ellipse cx="140" cy="106" rx="14" ry="16" />
+                            </g>
+                            <g fill="#fff">
+                                <circle cx="85" cy="99" r="6" />
+                                <circle cx="145" cy="99" r="6" />
+                                <circle cx="75" cy="112" r="3" />
+                                <circle cx="135" cy="112" r="3" />
+                            </g>
+                        </g>
+                        <!-- Mulut -->
+                        <path id="mS" class="x" d="M98 130 Q104 138 110 130 Q116 138 122 130" fill="none" stroke="#59434B" stroke-width="3" stroke-linecap="round" />
+                        <ellipse id="mO" class="x" cx="110" cy="134" rx="6" ry="7" fill="#E75480" />
+                        <path id="mB" class="x" d="M94 128 Q110 156 126 128Z" fill="#E75480" stroke="#59434B" stroke-width="2.5" stroke-linejoin="round" />
+                        <path id="mD" class="x" d="M101 137 Q110 128 119 137" fill="none" stroke="#59434B" stroke-width="3" stroke-linecap="round" />
+                        <!-- Hati di atas kepala -->
+                        <path id="pH" class="x" d="M110 28 C94 10 76 28 110 50 C144 28 126 10 110 28Z" fill="#FB6F92" transform="translate(0 -6)" />
+                    </svg>
+                </div>
+                <div id="bubble" class="bubble"></div>
+
+                <!-- FASE 1 -->
+                <!-- <section id="p1" class="ph">
+                    <p class="hint">Pilih nama misinya dulu ya:</p>
+                    <div class="choices" id="missions" style="margin-top: 10px"></div>
+                    <button id="start" class="btn big hide">Mulai Misi!</button>
+                </section> -->
+                <section id="p1" class="ph">
+                    <button id="start" class="btn big">Boleh, ayo mulai!</button>
+                </section>
+                <!-- FASE 2 -->
+                <section id="p2" class="ph">
+                    <p class="hint" id="gh">Seret ikan ke mangkuk (atau klik objeknya) 🐟</p>
+                    <div class="arena">
+                        <div class="items">
+                            <button class="item" data-k="yarn" aria-label="Benang wol">
+                                <svg viewBox="0 0 80 80">
+                                    <circle cx="40" cy="40" r="28" fill="#FB6F92" />
+                                    <path d="M16 36 Q40 52 64 30M14 48 Q40 62 66 44M24 20 Q44 40 60 60M22 60 Q36 30 52 14" stroke="#FFC2D1" stroke-width="3" fill="none" stroke-linecap="round" />
+                                    <path d="M62 62 Q76 70 70 78" stroke="#FB6F92" stroke-width="4" fill="none" stroke-linecap="round" />
+                                </svg>
+                            </button>
+                            <button class="item" data-k="fish" aria-label="Ikan">
+                                <svg viewBox="0 0 80 80">
+                                    <path d="M10 40 Q34 12 58 40 Q34 68 10 40Z" fill="#7FC8F8" stroke="#4A9FD8" stroke-width="3" />
+                                    <path d="M58 40 L76 24 L76 56Z" fill="#4A9FD8" />
+                                    <circle cx="26" cy="36" r="4" fill="#59434B" />
+                                    <path d="M40 28 Q46 40 40 52" stroke="#fff" stroke-width="3" fill="none" />
+                                </svg>
+                            </button>
+                            <button class="item" data-k="ball" aria-label="Bola">
+                                <svg viewBox="0 0 80 80">
+                                    <circle cx="40" cy="40" r="28" fill="#FFD166" stroke="#F0A830" stroke-width="3" />
+                                    <path d="M14 32 Q40 50 66 32M18 58 Q40 40 62 58" stroke="#fff" stroke-width="3" fill="none" />
+                                </svg>
+                            </button>
+                        </div>
+                        <svg id="bowl" viewBox="0 0 170 100">
+                            <g id="food">
+                                <ellipse cx="85" cy="42" rx="50" ry="12" fill="#C98B5C" />
+                                <circle cx="60" cy="36" r="8" fill="#E0A872" />
+                                <circle cx="86" cy="32" r="9" fill="#D79A66" />
+                                <circle cx="110" cy="37" r="8" fill="#E0A872" />
+                                <path d="M72 30 L100 30" stroke="#7FC8F8" stroke-width="5" stroke-linecap="round" />
+                            </g>
+                            <path d="M22 44 Q85 56 148 44 Q142 92 85 94 Q28 92 22 44Z" fill="#FB6F92" stroke="#E75480" stroke-width="3" />
+                            <ellipse cx="85" cy="44" rx="63" ry="12" fill="#FFB3C6" stroke="#E75480" stroke-width="3" />
+                            <path id="bowlIn" d="M30 44 Q85 52 140 44 Q85 62 30 44Z" fill="#FFE4E9" />
+                            <text x="85" y="82" font-size="16" text-anchor="middle" fill="#fff">♥</text>
+                        </svg>
+                    </div>
+                    <button id="p2next" class="btn hide">Lanjutkan</button>
+                </section>
+
+                <!-- FASE 3 -->
+                <section id="p3" class="ph">
+                    <div id="envWrap">
+                        <button id="env" class="env" aria-label="Buka amplop"><span class="sheet"></span><span class="flapb"></span><span class="front"></span><span class="seal">💗</span></button>
+                        <p class="env-t">A Letter Just for You 💌</p>
+                        <p class="hint">Klik amplopnya untuk membuka</p>
+                    </div>
+                    <div id="paper" class="paper hide">
+                        <div class="pn" id="pn"></div>
+                        <h3 id="pt"></h3>
+                        <p id="ptx" class="ptx"></p>
+                        <div class="nav">
+                            <button id="prev" class="btn sec">← Kembali</button>
+                            <div id="dots"></div>
+                            <button id="next" class="btn">Halaman Selanjutnya</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- FASE 4 -->
+                <section id="p4" class="ph">
+                    <div id="q" class="hide">
+                        <div class="big-q" id="qt"></div>
+                        <p class="sign" id="sg"></p>
+                        <div><button id="yes" class="btn big">Mau Banget! ❤️</button></div>
+                        <div class="noWrap"><button id="no" class="btn ghost">Enggak mau</button></div>
+                    </div>
+                </section>
+
+                <!-- FASE 5 -->
+                <section id="p5" class="ph res">
+                    <div id="resBox"></div>
+                    <button id="restart" class="btn sec ghost" style="margin-top: 22px">Ulangi dari Awal</button>
+                </section>
+            </div>
+        </main>
+        <div id="toast"></div>
+
+        <script>
+            /* ==========================================================
+   KONFIGURASI — edit bagian ini saja untuk personalisasi
+   ========================================================== */
+            const CONFIG = {
+                recipientName: "Sitta", // <- ganti dengan namanya
+                senderName: "Oby", // <- ganti dengan namamu
+                missionTitle: "A Little Secret for You",
+                confessionQuestion: "Udahan yuk HTS-nya. Mau ga kamu resmi jadi pacar aku?",
+                enableSound: true,
+                enableBackgroundParticles: true,
+                // Isi surat (3 halaman) — silakan edit teksnya
+                letter: [
+                    {
+                        title: "The Reason",
+                        text: "Jujur, ada banyak hal kecil dari kamu yang selalu bikin aku senang. Entah itu cara kamu bercerita, ketawa, atau hal-hal sederhana yang mungkin nggak kamu sadari. Tiap ngobrol dan menghabiskan waktu bareng kamu selalu jadi bagian terbaik di hariku.",
+                    },
+                    {
+                        title: "The Feeling",
+                        text: "Selama ini kita udah cukup dekat dan sama-sama tahu gimana perasaan kita. Aku sadar kalau aku nyaman banget sama kamu, dan kehadiranmu punya arti yang beda buatku. Rasanya sayang kalau kenyamanan ini cuma jalan di tempat tanpa arah yang jelas.",
+                    },
+                    { title: "The Secret", text: "Kita udah melewati fase saling mengenal, dan sekarang aku nggak mau kita terus-terusan ada di hubungan yang menggantung. Aku pengen melangkah ke tahap yang lebih pasti sama kamu..." },
+                ],
+            };
+
+            /* ---------- Util ---------- */
+            const $ = (s) => document.querySelector(s),
+                $$ = (s) => [...document.querySelectorAll(s)];
+            const NAME = CONFIG.recipientName;
+            const S = { phase: 0, mission: null, fed: false, page: 0, answer: null, eggs: 0 };
+            let timers = [];
+            const later = (fn, ms) => {
+                const id = setTimeout(fn, ms);
+                timers.push(id);
+                return id;
+            };
+            const clearTimers = () => {
+                timers.forEach(clearTimeout);
+                timers = [];
+            };
+
+            /* ---------- Suara (Web Audio sintetis, opsional) ---------- */
+            const Snd = {
+                ctx: null,
+                on: CONFIG.enableSound,
+                init() {
+                    if (!this.ctx) {
+                        try {
+                            this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+                        } catch (e) {}
+                    }
+                    if (this.ctx && this.ctx.state === "suspended") this.ctx.resume();
+                },
+                tone(f, d, type = "sine", v = 0.12, t0 = 0, f2) {
+                    if (!this.on || !this.ctx) return;
+                    const c = this.ctx,
+                        t = c.currentTime + t0,
+                        o = c.createOscillator(),
+                        g = c.createGain();
+                    o.type = type;
+                    o.frequency.setValueAtTime(f, t);
+                    if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d);
+                    g.gain.setValueAtTime(0.0001, t);
+                    g.gain.linearRampToValueAtTime(v, t + 0.02);
+                    g.gain.exponentialRampToValueAtTime(0.001, t + d);
+                    o.connect(g);
+                    g.connect(c.destination);
+                    o.start(t);
+                    o.stop(t + d + 0.05);
+                },
+                pop() {
+                    this.tone(520, 0.09, "sine", 0.14, 0, 900);
+                },
+                meow() {
+                    this.tone(520, 0.18, "triangle", 0.12, 0, 900);
+                    this.tone(900, 0.3, "triangle", 0.1, 0.16, 520);
+                },
+                open() {
+                    [392, 523, 659, 784].forEach((f, i) => this.tone(f, 0.3, "sine", 0.1, i * 0.09));
+                },
+                sparkle() {
+                    [1319, 1568, 2093].forEach((f, i) => this.tone(f, 0.16, "sine", 0.07, i * 0.07));
+                },
+                cheer() {
+                    [523, 659, 784, 1047, 784, 1047, 1319].forEach((f, i) => this.tone(f, 0.24, "triangle", 0.1, i * 0.11));
+                },
+            };
+            document.addEventListener("pointerdown", () => Snd.init());
+            document.addEventListener("click", (e) => {
+                if (e.target.closest("button") && !e.target.closest("#mute")) Snd.pop();
+            });
+            const muteBtn = $("#mute");
+            try {
+                if (CONFIG.enableSound && localStorage.getItem("secretSound") === "off") Snd.on = false;
+            } catch (e) {}
+            const paintMute = () => {
+                muteBtn.textContent = Snd.on ? "🔊" : "🔇";
+            };
+            muteBtn.onclick = () => {
+                Snd.on = !Snd.on;
+                try {
+                    localStorage.setItem("secretSound", Snd.on ? "on" : "off");
+                } catch (e) {}
+                paintMute();
+            };
+            paintMute();
+
+            /* ---------- Kucing: ekspresi ---------- */
+            const EXPR = {
+                greet: ["eN", "mS", "aW"],
+                hungry: ["eN", "mO", "aR"],
+                happy: ["eS", "mB", "aR", "pH"],
+                letter: ["eN", "mS", "pL", "aR"],
+                puppy: ["eP", "mS", "pF", "aR"],
+                panic: ["eW", "mO", "aR", "pF"],
+                celebrate: ["eS", "mB", "pH", "aR"],
+                shy: ["eU", "mS", "aR", "pF"],
+                soft: ["eP", "mD", "aR", "pF"],
+            };
+            const cat = $("#cat");
+            function setExpr(name) {
+                $$("#cat .x").forEach((el) => (el.style.display = "none"));
+                EXPR[name].forEach((id) => {
+                    const el = document.getElementById(id);
+                    el.style.display = el.tagName === "g" || el.tagName === "path" || el.tagName === "ellipse" ? "inline" : "block";
+                });
+                cat.classList.toggle("panic", name === "panic");
+                cat.classList.toggle("jump", name === "celebrate");
+            }
+            function say(html) {
+                const b = $("#bubble");
+                b.innerHTML = html;
+                b.classList.remove("pop");
+                void b.offsetWidth;
+                b.classList.add("pop");
+            }
+
+            /* ---------- Progress & navigasi fase ---------- */
+            const LABELS = ["Awal", "Petualangan", "Surat", "Pertanyaan", "Akhir"];
+            $("#prog").innerHTML = LABELS.map((l, i) => `<li><i></i>${i + 1}. ${l}</li>`).join("");
+            function paintProg() {
+                $$("#prog li").forEach((li, i) => {
+                    li.className = i + 1 < S.phase ? "done" : i + 1 === S.phase ? "cur" : "";
+                });
+            }
+            function go(n, bgOverride) {
+                const cur = $(".ph.on");
+                const show = () => {
+                    $$(".ph").forEach((p) => p.classList.remove("on", "in"));
+                    const p = $("#p" + n);
+                    p.classList.add("on");
+                    void p.offsetWidth;
+                    p.classList.add("in");
+                    S.phase = n;
+                    paintProg();
+                    document.body.dataset.bg = bgOverride || { 1: 1, 2: 1, 3: 2, 4: 3, 5: 4 }[n];
+                    ENTER[n]();
+                };
+                if (cur) {
+                    cur.classList.remove("in");
+                    later(show, 320);
+                } else show();
+            }
+
+            /* ---------- Partikel latar & easter egg ---------- */
+            function buildParticles() {
+                const box = $("#particles");
+                box.innerHTML = "";
+                if (!CONFIG.enableBackgroundParticles) return;
+                const chars = ["♥", "✦", "✿", "♡", "★"],
+                    cols = ["#FB6F92", "#FFB3C6", "#E75480", "#fff"];
+                for (let i = 0; i < 16; i++) {
+                    const s = document.createElement("span");
+                    s.className = "pt";
+                    s.textContent = chars[i % chars.length];
+                    s.style.cssText = `left:${Math.random() * 100}%;font-size:${14 + Math.random() * 20}px;color:${cols[i % 4]};animation-duration:${16 + Math.random() * 18}s;animation-delay:${-Math.random() * 30}s`;
+                    box.appendChild(s);
+                }
+            }
+            function buildEggs() {
+                const box = $("#eggs");
+                box.innerHTML = "";
+                for (let i = 0; i < 4; i++) {
+                    const b = document.createElement("button");
+                    b.className = "egg";
+                    b.textContent = "♥";
+                    b.setAttribute("aria-label", "Hati kecil");
+                    const left = i % 2 ? 84 + Math.random() * 11 : 2 + Math.random() * 9;
+                    b.style.cssText = `left:${left}%;top:${12 + i * 20 + Math.random() * 8}%`;
+                    b.onclick = () => {
+                        Snd.sparkle();
+                        b.style.visibility = "hidden";
+                        if (S.eggs < 2) {
+                            S.eggs++;
+                            toast("Psst... sebenarnya ada seseorang yang sudah lama ingin menyampaikan ini kepadamu. 💗");
+                        }
+                    };
+                    box.appendChild(b);
+                }
+            }
+            function toast(msg) {
+                const t = $("#toast");
+                t.textContent = msg;
+                t.classList.add("show");
+                clearTimeout(toast.id);
+                toast.id = setTimeout(() => t.classList.remove("show"), 4200);
+            }
+
+            /* ---------- FASE 1 ---------- */
+            // const MISSIONS = [
+            //     ["Misi Rahasia 💗", "Misi Rahasia"],
+            //     ["Project: Someone Special ✨", "Project: Someone Special"],
+            //     ["Operasi Curi Hati 💌", "Operasi Curi Hati"],
+            // ];
+            // const MREPLY = ["Ooh, <b>Misi Rahasia</b>! Terdengar misterius banget ya 🤫", "Wah, <b>Project: Someone Special</b>... aku mulai deg-degan nih ✨", "Hehe, <b>Operasi Curi Hati</b>! Berani banget ya namanya 😼💌"];
+            // $("#missions").innerHTML = MISSIONS.map((m, i) => `<button class="ch" data-i="${i}">${m[0]}</button>`).join("");
+            // $$(".ch").forEach(
+            //     (b) =>
+            //         (b.onclick = () => {
+            //             const i = +b.dataset.i;
+            //             S.mission = MISSIONS[i][1];
+            //             $$(".ch").forEach((x) => x.classList.toggle("sel", x === b));
+            //             setExpr("happy");
+            //             Snd.meow();
+            //             say(MREPLY[i] + " Yuk, kita mulai!");
+            //             $("#start").classList.remove("hide");
+            //         }),
+            // );
+            $("#start").onclick = () => go(2);
+
+            /* ---------- FASE 2: mini-game ---------- */
+            function gameReset() {
+                S.fed = false;
+                $("#bowl").classList.remove("full");
+                $("#p2next").classList.add("hide");
+                $("#gh").classList.remove("hide");
+                $$(".item").forEach((el) => {
+                    el.style.cssText = "";
+                    el._x = el._y = 0;
+                    el.dataset.busy = "";
+                    el.classList.remove("drag", "shake");
+                });
+            }
+            function back(el) {
+                el.style.transition = "transform .35s";
+                el.style.transform = "none";
+                el._x = el._y = 0;
+            }
+            function feed(el) {
+                S.fed = true;
+                el.dataset.busy = "1";
+                const r = el.getBoundingClientRect(),
+                    b = $("#bowl").getBoundingClientRect();
+                const dx = b.left + b.width / 2 - (r.left + r.width / 2) + (el._x || 0),
+                    dy = b.top + 20 - (r.top + r.height / 2) + (el._y || 0);
+                el.style.transition = "transform .6s cubic-bezier(.5,-.3,.6,1), opacity .3s .45s";
+                el.style.transform = `translate(${dx}px,${dy}px) scale(.35) rotate(25deg)`;
+                el.style.opacity = 0;
+                later(() => {
+                    $("#bowl").classList.add("full");
+                    setExpr("happy");
+                    Snd.sparkle();
+                    Snd.meow();
+                    $("#gh").classList.add("hide");
+                    say(`Nyammm! Enak banget! Makasih, ${NAME}! Sekarang energiku sudah penuh buat lanjut ke bagian intinya!`);
+                    burst(30, "hearts");
+                    $("#p2next").classList.remove("hide");
+                }, 650);
+            }
+            function tryItem(el, dropped) {
+                const k = el.dataset.k;
+                if (k === "fish") return feed(el);
+                setExpr("hungry");
+                Snd.meow();
+                say(k === "yarn" ? "Hehe, itu buat main, bukan buat dimakan! 🧶" : "Wah, bola! Tapi aku masih lapar nih! ⚽");
+                el.classList.add("shake");
+                later(() => el.classList.remove("shake"), 650);
+                back(el);
+            }
+            $$(".item").forEach((el) => {
+                let sx,
+                    sy,
+                    moved = false;
+                el._x = el._y = 0;
+                el.addEventListener("pointerdown", (e) => {
+                    if (S.fed || el.dataset.busy) return;
+                    el.setPointerCapture(e.pointerId);
+                    sx = e.clientX;
+                    sy = e.clientY;
+                    moved = false;
+                    el._d = true;
+                    el.classList.add("drag");
+                    el.style.transition = "none";
+                });
+                el.addEventListener("pointermove", (e) => {
+                    if (!el._d) return;
+                    el._x = e.clientX - sx;
+                    el._y = e.clientY - sy;
+                    if (Math.abs(el._x) + Math.abs(el._y) > 8) moved = true;
+                    el.style.transform = `translate(${el._x}px,${el._y}px) scale(1.12)`;
+                });
+                const end = () => {
+                    if (!el._d) return;
+                    el._d = false;
+                    el.classList.remove("drag");
+                    if (!moved) return tryItem(el); // klik biasa = alternatif drag
+                    const r = el.getBoundingClientRect(),
+                        b = $("#bowl").getBoundingClientRect();
+                    const cx = r.left + r.width / 2,
+                        cy = r.top + r.height / 2;
+                    if (cx > b.left - 25 && cx < b.right + 25 && cy > b.top - 40 && cy < b.bottom + 20) tryItem(el, true);
+                    else back(el);
+                };
+                el.addEventListener("pointerup", end);
+                el.addEventListener("pointercancel", () => {
+                    el._d = false;
+                    back(el);
+                });
+            });
+            $("#p2next").onclick = () => go(3);
+
+            /* ---------- FASE 3: surat ---------- */
+            let tw = null;
+            function typeText(el, text) {
+                clearInterval(tw);
+                let i = 0;
+                const paint = () => {
+                    el.innerHTML = "<span>" + esc(text.slice(0, i)) + '</span><span class="g">' + esc(text.slice(i)) + "</span>";
+                };
+                const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+                paint();
+                tw = setInterval(() => {
+                    i += 2;
+                    if (i >= text.length) {
+                        i = text.length;
+                        clearInterval(tw);
+                    }
+                    paint();
+                }, 24);
+                el.onclick = () => {
+                    i = text.length;
+                    clearInterval(tw);
+                    paint();
+                };
+            }
+            function paintPage(flip) {
+                const L = CONFIG.letter,
+                    p = L[S.page],
+                    paper = $("#paper");
+                $("#pn").textContent = `Halaman ${S.page + 1} dari ${L.length}`;
+                $("#pt").textContent = p.title;
+                $("#dots").innerHTML = L.map((_, i) => `<i class="${i === S.page ? "on" : ""}"></i>`).join("");
+                $("#prev").style.visibility = S.page === 0 ? "hidden" : "visible";
+                $("#next").textContent = S.page === L.length - 1 ? "Apa pertanyaannya?" : "Halaman Selanjutnya";
+                if (flip) {
+                    paper.classList.remove("flip");
+                    void paper.offsetWidth;
+                    paper.classList.add("flip");
+                }
+                typeText($("#ptx"), p.text);
+            }
+            $("#env").onclick = () => {
+                const env = $("#env");
+                if (env.classList.contains("open")) return;
+                env.classList.add("open");
+                Snd.open();
+                later(() => Snd.sparkle(), 500);
+                later(() => {
+                    $("#envWrap").classList.add("hide");
+                    $("#paper").classList.remove("hide");
+                    S.page = 0;
+                    paintPage(false);
+                }, 1500);
+            };
+            $("#prev").onclick = () => {
+                if (S.page > 0) {
+                    S.page--;
+                    paintPage(true);
+                }
+            };
+            $("#next").onclick = () => {
+                if (S.page < CONFIG.letter.length - 1) {
+                    S.page++;
+                    paintPage(true);
+                } else go(4);
+            };
+
+            /* ---------- FASE 4: pertanyaan ---------- */
+            // Respons kucing setiap tombol "Enggak mau" kabur (diacak, tidak berulang sebelum semuanya keluar)
+            const NOQ = [
+                "Eits, jangan buru-buru dong!",
+                "Hehe, aku deg-degan nih!",
+                "Tombolnya malu-malu, lho 🙈",
+                "Yakin? Coba pikir lagi deh~",
+                "Wah, tombolnya kabur duluan!",
+                "Tuh kan, dia nggak mau dipencet 😹",
+                "Aku aja nggak bisa nangkap dia!",
+                "Hmm, mungkin jawabannya bukan yang itu? 💗",
+                "Tombolnya lagi olahraga nih 🏃",
+                "Ayo dong, jangan bikin aku panik 😿",
+                "Dia licin banget kayak ikan tadi 🐟",
+                "Coba tombol yang pink itu deh... 👀",
+                "Kejar terus, semangat! 😆",
+                "Nggak kena lagi~ ✨",
+            ];
+            let nq = [],
+                lastDodge = 0;
+            const noBtn = $("#no"),
+                yesBtn = $("#yes");
+            const nextQuip = () => {
+                if (!nq.length) nq = NOQ.map((_, i) => i).sort(() => Math.random() - 0.5);
+                return NOQ[nq.pop()];
+            };
+            function resetNo() {
+                noBtn.classList.remove("run");
+                noBtn.style.left = noBtn.style.top = "";
+                nq = [];
+            }
+            function dodge(mx, my) {
+                if (S.phase !== 4 || Date.now() - lastDodge < 220) return;
+                lastDodge = Date.now();
+                const r0 = noBtn.getBoundingClientRect(),
+                    w = r0.width,
+                    h = r0.height,
+                    vw = innerWidth,
+                    vh = innerHeight;
+                if (mx == null) {
+                    mx = r0.left + w / 2;
+                    my = r0.top + h / 2;
+                }
+                if (!noBtn.classList.contains("run")) {
+                    // titik awal supaya perpindahan pertama juga halus
+                    noBtn.style.left = r0.left + "px";
+                    noBtn.style.top = r0.top + "px";
+                    noBtn.classList.add("run");
+                    void noBtn.offsetWidth;
+                }
+                const yr = yesBtn.getBoundingClientRect();
+                let best = null,
+                    bd = -1;
+                for (let i = 0; i < 30; i++) {
+                    const x = 12 + Math.random() * Math.max(1, vw - w - 24),
+                        y = 70 + Math.random() * Math.max(1, vh - h - 82);
+                    if (x < yr.right + 20 && x + w > yr.left - 20 && y < yr.bottom + 20 && y + h > yr.top - 20) continue; // jangan menimpa tombol "Mau Banget"
+                    const d = Math.hypot(x + w / 2 - mx, y + h / 2 - my);
+                    if (d > 260) {
+                        best = [x, y];
+                        break;
+                    }
+                    if (d > bd) {
+                        bd = d;
+                        best = [x, y];
+                    }
+                }
+                if (!best) best = [12, vh - h - 12];
+                noBtn.style.left = best[0] + "px";
+                noBtn.style.top = best[1] + "px";
+                setExpr("panic");
+                Snd.meow();
+                say(nextQuip());
+                later(() => {
+                    if (S.phase === 4) setExpr("puppy");
+                }, 1200);
+            }
+            noBtn.addEventListener("pointerenter", (e) => dodge(e.clientX, e.clientY));
+            noBtn.addEventListener("pointerdown", (e) => {
+                e.preventDefault();
+                dodge(e.clientX, e.clientY);
+            });
+            noBtn.addEventListener("focus", () => dodge());
+            noBtn.addEventListener("click", (e) => {
+                e.preventDefault();
+                dodge();
+            }); // tidak pernah menjadi jawaban
+            document.addEventListener("pointermove", (e) => {
+                // kursor "mau mengarah" -> kabur sebelum sempat sampai
+                if (S.phase !== 4 || $("#q").classList.contains("hide")) return;
+                const r = noBtn.getBoundingClientRect(),
+                    pad = 20;
+                if (e.clientX > r.left - pad && e.clientX < r.right + pad && e.clientY > r.top - pad && e.clientY < r.bottom + pad) dodge(e.clientX, e.clientY);
+            });
+            $("#yes").onclick = () => {
+                S.answer = "A";
+                go(5);
+            };
+
+            /* ---------- FASE 5: penutup ---------- */
+            function showResult() {
+                const box = $("#resBox");
+                setExpr("celebrate");
+                Snd.cheer();
+                say("Aku seneng banget!! 🎉");
+                box.innerHTML = `<h2><span class="sp">✨</span> YEAY! RESMI NIH YA? ❤️ <span class="sp">✨</span></h2><p style="font-size:1.25rem;font-weight:700">Sekarang coba noleh ke orang yang duduk di sebelahmu dan kasih senyum paling manis!</p><p class="sign" style="margin-top:14px">Terima kasih yaa!. Semoga ini menjadi awal dari cerita yang indah untuk kita berdua.</p>`;
+                burst(90, "all");
+                later(() => burst(60, "all"), 1800);
+                later(() => burst(50, "hearts"), 3600);
+                later(Snd.sparkle.bind(Snd), 700);
+            }
+
+            /* ---------- Confetti (canvas, jumlah partikel dibatasi) ---------- */
+            const cv = $("#confetti"),
+                cx = cv.getContext("2d");
+            let parts = [],
+                raf = null;
+            const fit = () => {
+                cv.width = innerWidth;
+                cv.height = innerHeight;
+            };
+            fit();
+            addEventListener("resize", fit);
+            const COLS = ["#FB6F92", "#FFB3C6", "#E75480", "#FFC2D1", "#fff", "#FFD166"];
+            function burst(n, kind) {
+                const shapes = kind === "hearts" ? ["h"] : ["h", "s", "p"];
+                for (let i = 0; i < n && parts.length < 220; i++) {
+                    parts.push({
+                        x: Math.random() * cv.width,
+                        y: -20 - Math.random() * cv.height * 0.3,
+                        vx: (Math.random() - 0.5) * 2.4,
+                        vy: 1.5 + Math.random() * 3,
+                        r: 6 + Math.random() * 9,
+                        a: Math.random() * 6,
+                        va: (Math.random() - 0.5) * 0.15,
+                        c: COLS[i % COLS.length],
+                        t: shapes[i % shapes.length],
+                        life: 1,
+                    });
+                }
+                if (!raf) raf = requestAnimationFrame(tick);
+            }
+            function drawP(p) {
+                cx.save();
+                cx.translate(p.x, p.y);
+                cx.rotate(p.a);
+                cx.fillStyle = p.c;
+                cx.beginPath();
+                const r = p.r;
+                if (p.t === "h") {
+                    cx.moveTo(0, r * 0.35);
+                    cx.bezierCurveTo(-r, -r * 0.5, -r * 0.4, -r, 0, -r * 0.35);
+                    cx.bezierCurveTo(r * 0.4, -r, r, -r * 0.5, 0, r * 0.35 + r * 0.65);
+                } else if (p.t === "s") {
+                    for (let i = 0; i < 10; i++) {
+                        const rr = i % 2 ? r * 0.45 : r;
+                        cx.lineTo(Math.cos((i * Math.PI) / 5) * rr, Math.sin((i * Math.PI) / 5) * rr);
+                    }
+                } else cx.ellipse(0, 0, r * 0.45, r * 0.9, 0, 0, 7);
+                cx.closePath();
+                cx.fill();
+                cx.restore();
+            }
+            function tick() {
+                cx.clearRect(0, 0, cv.width, cv.height);
+                parts = parts.filter((p) => p.y < cv.height + 30);
+                parts.forEach((p) => {
+                    p.x += p.vx + Math.sin(p.a) * 0.6;
+                    p.y += p.vy;
+                    p.a += p.va;
+                    drawP(p);
+                });
+                raf = parts.length ? requestAnimationFrame(tick) : null;
+                if (!raf) cx.clearRect(0, 0, cv.width, cv.height);
+            }
+            function stopConfetti() {
+                parts = [];
+                if (raf) cancelAnimationFrame(raf);
+                raf = null;
+                cx.clearRect(0, 0, cv.width, cv.height);
+            }
+
+            /* ---------- Handler masuk tiap fase (juga bertindak sebagai reset) ---------- */
+            const ENTER = {
+                1() {
+                    S.answer = null;
+                    S.page = 0;
+                    S.eggs = 0;
+                    buildEggs();
+                    setExpr("greet");
+                    cat.classList.remove("enter");
+                    void cat.offsetWidth;
+                    cat.classList.add("enter");
+                    say(`Hai, ${NAME}! Oby menitipkan pesan buat kamu. Tapi sebelum pesannya sampai, aku butuh bantuanmu dulu. Mau bantu aku?`);
+                },
+                2() {
+                    gameReset();
+                    setExpr("hungry");
+                    say(`Aduh... aku lapar banget! Aku nggak bisa menjalankan misi ini kalau perutku masih kosong. Bantu aku cari makanan dong!`);
+                },
+                3() {
+                    clearInterval(tw);
+                    setExpr("letter");
+                    Snd.sparkle();
+                    $("#env").classList.remove("open");
+                    $("#envWrap").classList.remove("hide");
+                    $("#paper").classList.add("hide");
+                    S.page = 0;
+                    say("Yeay! Misi pertama beres. Sekarang, ada satu surat yang Oby titipkan khusus buat kamu. Coba dibuka ya...");
+                },
+                4() {
+                    setExpr("puppy");
+                    $("#q").classList.add("hide");
+                    resetNo();
+                    $("#qt").textContent = CONFIG.confessionQuestion + " ❤️";
+                    $("#sg").textContent = "— " + CONFIG.senderName;
+                    say("Sebentar... sebelum pertanyaan terakhirnya muncul, coba tarik napas dulu.");
+                    later(() => say("Semua pesan tadi ditulis langsung oleh orang yang sekarang duduk tepat di sebelahmu, dan dia mau nanya satu hal penting..."), 3200);
+                    later(() => {
+                        $("#q").classList.remove("hide");
+                        say("Jadi... ini pertanyaan terakhirnya 💗");
+                        Snd.sparkle();
+                    }, 7400);
+                },
+                5() {
+                    clearTimers();
+                    showResult();
+                },
+            };
+
+            /* ---------- Restart ---------- */
+            $("#restart").onclick = () => {
+                clearTimers();
+                clearInterval(tw);
+                stopConfetti();
+                S.phase = 0;
+                S.mission = null;
+                S.fed = false;
+                S.page = 0;
+                S.answer = null;
+                S.eggs = 0;
+                $("#toast").classList.remove("show");
+                $("#resBox").innerHTML = "";
+                go(1);
+            };
+
+            /* ---------- Mulai ---------- */
+            buildParticles();
+            go(1);
+        </script>
+    </body>
+</html>
